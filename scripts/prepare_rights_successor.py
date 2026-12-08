@@ -34,7 +34,7 @@ def prepare(source, destination):
     notice = NOTICE.read_bytes().replace(b"\r\n", b"\n")
     book_file = "book/al-isabah-public-distribution-" + SOURCE_COMMIT + ".zip"
     manifest = {
-        "candidateId": "al-isabah-english-cc-by-4.0-issue-103-rc1",
+        "candidateId": "al-isabah-english-cc-by-4.0-issue-103-rc2",
         "status": "prepared-for-review",
         "predecessor": prior["distributionId"],
         "sourceCommit": SOURCE_COMMIT,
