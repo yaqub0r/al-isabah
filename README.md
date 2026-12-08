@@ -110,6 +110,10 @@ and [pilot rights matrix](compliance/rights-matrix.al-isabah.v1.json). Software,
 schemas, workflows, tests, and other code are outside that grant; no software
 license has been selected.
 
+The [rights and reuse review](docs/rights-and-reuse.md) separates the medieval
+work, project contributions, and possible third-party rights. It records the
+proposed commercial-use direction without changing current release terms.
+
 Repository-model documentation is tracked in [issue
 #9](https://github.com/yaqub0r/al-isabah/issues/9). Initial repository work is
 tracked in [issue #1](https://github.com/yaqub0r/al-isabah/issues/1).

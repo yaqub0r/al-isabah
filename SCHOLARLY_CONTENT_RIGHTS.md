@@ -49,3 +49,13 @@ existing rights matrix continues to authorize only the stated noncommercial
 public-working use; canonical promotion remains blocked. Publication is manual
 and separately authorized, and every earlier closure and release remains
 preserved as immutable history or rollback evidence.
+
+## Scope of the source notice
+
+The grant above applies only to rights that exist and that the relevant licensor
+can license. It does not create copyright in the underlying public-domain
+medieval wording. The current noncommercial terms record this edition's release
+decision; they are not a finding that every retained source element is protected.
+See the book-owned [rights and reuse review](docs/rights-and-reuse.md) for the
+per-material explanation and proposed commercial-use successor. That proposal
+does not change the current grant or any issued release.

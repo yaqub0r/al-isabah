@@ -1210,15 +1210,45 @@ class PublicDistributionTests(unittest.TestCase):
         formulas = {}
         for occurrence in packet["formulaInventory"]["occurrences"]:
             formulas.setdefault(occurrence["recordId"], []).append(occurrence)
-        records = [
-            PACKET_PROJECT.public_record(
-                packet,
-                entry,
-                formulas.get(entry["sourceUnitId"], []),
-                decisions[entry["sourceEntryNumber"]],
+        # This optional integration fixture replays Issue #70's historical
+        # title projection, not admission of a new packet under today's policy.
+        # Pin that scope before using the same legacy rules as its issued
+        # schema-1.2 proposal; production projection keeps its current defaults.
+        self.assertEqual(
+            packet["policy"]["bindingSha256"],
+            PROPOSAL_VALIDATOR.HISTORICAL_POLICY_BINDINGS[
+                ("1.2.0", "issue-0070-public-proposal-v1")
+            ],
+        )
+        self.assertEqual(packet["formulaInventory"]["registryVersion"], "1.3.0")
+        expected_scope_formulas = PROPOSAL_VALIDATOR.expected_scope_formulas
+
+        def historical_scope_formulas(*args, **kwargs):
+            return expected_scope_formulas(
+                *args, **kwargs, rules=PROPOSAL_VALIDATOR.LEGACY_FORMULA_RULES
             )
-            for entry in packet["entries"]
-        ]
+
+        with patch.object(
+            PROPOSAL_VALIDATOR,
+            "expected_scope_formulas",
+            side_effect=historical_scope_formulas,
+        ):
+            records = [
+                PACKET_PROJECT.public_record(
+                    packet,
+                    entry,
+                    # Match project(): heading/context formulas precede the
+                    # entry's own inventory and remain subject to exact parity.
+                    [
+                        occurrence
+                        for segment in entry["source"]["precedingSegments"]
+                        for occurrence in formulas.get(segment["segmentId"], [])
+                    ]
+                    + formulas.get(entry["sourceUnitId"], []),
+                    decisions[entry["sourceEntryNumber"]],
+                )
+                for entry in packet["entries"]
+            ]
         self.assertEqual(len(records), 1497)
         self.assertEqual(
             [record["sourceOrdinal"] for record in records],
