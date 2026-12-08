@@ -1,6 +1,6 @@
 # Al-Isabah rights and reuse review
 
-Status: **proposal; no new license or publication approval**. This review is
+Status of this historical review: **proposal**. The subsequent [edition notice](issue-103-successor-notice.md) records the approved material-specific terms. This review is
 owned by the book repository and tracked in [issue #103](https://github.com/yaqub0r/al-isabah/issues/103).
 It explains the current edition and prepares the owner's requested direction:
 commercial copying and adaptation with attribution for published book content.
