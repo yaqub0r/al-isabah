@@ -1,5 +1,14 @@
 # Rights notice for eligible public scholarly content
 
+The [successor edition notice](docs/issue-103-successor-notice.md) identifies
+the medieval wording as public domain, credits OpenITI for the digital Arabic,
+and grants CC BY 4.0 for Al-Isabah’s English translation. In a release carrying
+the material-rights manifest, that grant applies to the translation fields and
+source ordinals identified there. Original release notices remain available.
+
+## Historical distribution grant
+
+
 The eligible public scholarly content published by the Al-Isabah project is
 licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0
 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/)

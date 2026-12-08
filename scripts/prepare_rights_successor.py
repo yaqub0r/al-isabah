@@ -16,6 +16,22 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def material_terms(prior):
+    return {
+        "medievalArabicWording": "public-domain",
+        "projectOwnedEnglishTranslation": {
+            "license": "CC-BY-4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "credit": "Al-Isabah project",
+            "fields": ["english", "title.english", "precedingMaterial[].english",
+                       "precedingMaterial[].heading.english"],
+            "sourceOrdinalRange": [1, 12303],
+        },
+        "thirdPartyEditorialAndDatabaseRights": "no additional grant",
+        "upstreamTranscriptionNotice": prior["authorities"][0]["license"],
+    }
+
+
 def prepare(source, destination):
     archive = source.read_bytes()
     if digest(archive) != SOURCE_HASH:
@@ -40,19 +56,7 @@ def prepare(source, destination):
         "sourceCommit": SOURCE_COMMIT,
         "counts": prior["counts"],
         "sourceAuthority": prior["authorities"],
-        "materialTerms": {
-            "medievalArabicWording": "public-domain",
-            "projectOwnedEnglishTranslation": {
-                "license": "CC-BY-4.0",
-                "url": "https://creativecommons.org/licenses/by/4.0/",
-                "credit": "Al-Isabah project",
-                "fields": ["english", "title.english", "precedingMaterial[].english",
-                           "precedingMaterial[].heading.english"],
-                "sourceOrdinalRange": [1, 12303],
-            },
-            "thirdPartyEditorialAndDatabaseRights": "no additional grant",
-            "upstreamTranscriptionNotice": prior["authorities"][0]["license"],
-        },
+        "materialTerms": material_terms(prior),
         "lineage": {"remediatedProjectEnglish": [1, 1537],
                     "independentlyAuthoredProjectEnglish": [1538, 12303]},
         "files": {book_file: SOURCE_HASH, "NOTICE.md": digest(notice)},

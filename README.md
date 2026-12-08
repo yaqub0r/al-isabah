@@ -102,17 +102,12 @@ after protected merge. Canonical promotion remains blocked by separate source,
 rights, provenance, and substantive controls; human review remains ongoing and
 nonterminal.
 
-The repository is public, but public repository visibility is not a rights or
-release decision for any source artifact. Eligible public scholarly content is
-available under CC BY-NC-SA 4.0 only when the per-book rights matrix and an
-applicable publication manifest approve it. See the [scholarly-content rights notice](SCHOLARLY_CONTENT_RIGHTS.md)
-and [pilot rights matrix](compliance/rights-matrix.al-isabah.v1.json). Software,
-schemas, workflows, tests, and other code are outside that grant; no software
-license has been selected.
-
-The [rights and reuse review](docs/rights-and-reuse.md) separates the medieval
-work, project contributions, and possible third-party rights. It records the
-proposed commercial-use direction without changing current release terms.
+Ibn Hajar al-Asqalani’s medieval Arabic text is in the public domain.
+The digital Arabic text comes from OpenITI JK000533. Al-Isabah’s English
+translation is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [edition notice](docs/issue-103-successor-notice.md) credits the pinned
+source. Each successor release binds its notice and material-specific grant to
+the exact book archive. [Source and editing history](docs/issue-103-release-notes.md).
 
 Repository-model documentation is tracked in [issue
 #9](https://github.com/yaqub0r/al-isabah/issues/9). Initial repository work is
