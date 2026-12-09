@@ -17,17 +17,21 @@ from public_boundary import sha256_file
 class BiographyBindingTests(unittest.TestCase):
     def test_book_adoption_matches_the_full_book_closure(self):
         profile = view.parse_profile(view.PROFILE.read_bytes())
-        binding = json.loads(view.ADOPTION.read_bytes())
         closure_path = ROOT / "compliance/publication/issue-0100.release-closure.v1.json"
         closure = json.loads(closure_path.read_bytes())
-        self.assertEqual(binding["scope"], "canonical-public-distribution")
-        self.assertEqual(binding["source"]["repository"], profile["bookRepository"])
-        self.assertEqual(binding["profileSha256"], sha256_file(view.PROFILE))
-        for field in ("book", "view", "formatVersion", "profile"):
-            self.assertEqual(binding[field], profile[field])
-        self.assertEqual(binding["releaseClosureSha256"], sha256_file(closure_path))
-        self.assertEqual(binding["counts"]["entries"], closure["sourceUnitCoverage"]["uniqueSourceUnitIdCount"])
-        self.assertEqual(binding["rightsMatrixId"], closure["rights"]["matrixId"])
+        successor = view.ADOPTION.with_name("sabiqah-view.2ffee44d.json")
+        for binding_path in (view.ADOPTION, successor):
+            with self.subTest(binding=binding_path.name):
+                binding = json.loads(binding_path.read_bytes())
+                self.assertEqual(binding["source"]["commit"][:8], binding_path.name.split(".")[1])
+                self.assertEqual(binding["scope"], "canonical-public-distribution")
+                self.assertEqual(binding["source"]["repository"], profile["bookRepository"])
+                self.assertEqual(binding["profileSha256"], sha256_file(view.PROFILE))
+                for field in ("book", "view", "formatVersion", "profile"):
+                    self.assertEqual(binding[field], profile[field])
+                self.assertEqual(binding["releaseClosureSha256"], sha256_file(closure_path))
+                self.assertEqual(binding["counts"]["entries"], closure["sourceUnitCoverage"]["uniqueSourceUnitIdCount"])
+                self.assertEqual(binding["rightsMatrixId"], closure["rights"]["matrixId"])
 
     def test_profile_rejects_unpinned_revision_and_unsupported_interpretation(self):
         profile = json.loads(view.PROFILE.read_bytes())
