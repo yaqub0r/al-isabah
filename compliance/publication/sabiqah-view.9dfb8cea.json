@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "canonical-public-distribution",
+  "book": "al-isabah",
+  "view": "biography",
+  "formatVersion": "1.1.0",
+  "profile": "review-corpus-5.0.0",
+  "profileSha256": "cb9696a5f4bcbb260c38d493b041588cc8773d9c29b3820e008114e54b305eec",
+  "source": {
+    "repository": "yaqub0r/al-isabah",
+    "commit": "9dfb8cea613329917ea9c932baaaef0bb842e966",
+    "manifestSha256": "001131508d4cd01ba28c0061b52ea44b97ba8afa401a9c80764ab5e2e08253ef",
+    "release": "https://github.com/yaqub0r/al-isabah/releases/tag/public-working-9dfb8cea613329917ea9c932baaaef0bb842e966",
+    "releaseId": "al-isabah-public-working-9dfb8cea6133"
+  },
+  "releaseClosureSha256": "42e6d6a092fa8495d9f685ee310de3d2d91a0cba24cde5639651e24cd8d34765",
+  "counts": {
+    "entries": 12303,
+    "humanReviewed": 0,
+    "machinePassed": 10011,
+    "needsAttention": 2292
+  },
+  "rightsMatrixId": "al-isabah-rights-2026-08-15"
+}
